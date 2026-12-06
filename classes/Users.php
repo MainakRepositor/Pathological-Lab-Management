@@ -235,6 +235,10 @@ Class Users extends DBConnection {
 
 $users = new users();
 $action = !isset($_GET['f']) ? 'none' : strtolower($_GET['f']);
+if(in_array($action,array('save','delete','delete_client')) && $_settings->userdata('login_type') != 1){
+	header('HTTP/1.1 403 Forbidden');
+	exit;
+}
 switch ($action) {
 	case 'save':
 		echo $users->save_users();
